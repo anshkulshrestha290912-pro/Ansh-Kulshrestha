@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELOCE | Exquisite Luxury Automobiles</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c5a059;
+            --dark-gold: #a67c36;
+            --black: #0a0a0a;
+            --deep-grey: #1a1a1a;
+            --light-grey: #f4f4f4;
+            --white: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .luxury-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: var(--gold);
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            margin-bottom: 20px;
+            font-weight: 700;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 300;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            background: var(--gold);
+            color: var(--black);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 2px;
+            font-size: 12px;
+            transition: var(--transition);
+            border: 1px solid var(--gold);
+            animation: fadeInUp 1.4s ease;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--gold);
+        }
+
+        /* Cars Section */
+        .section {
+            padding: 100px 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            font-size: 1rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .car-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .car-card {
+            background: var(--deep-grey);
+            border: 1px solid #333;
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .car-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-10px);
+        }
+
+        .car-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .car-card:hover .car-img {
+            transform: scale(1.05);
+        }
+
+        .car-info {
+            padding: 25px;
+        }
+
+        .car-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--white);
+        }
+
+        .car-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        .car-price {
+            font-size: 1.2rem;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--deep-grey);
+            padding: 100px 50px;
+            text-align: center;
+        }
+
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            padding: 15px;
+            background: transparent;
+            border: 1px solid #444;
+            color: white;
+            font-family: inherit;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            border-color: var(--gold);
+        }
+
+        footer {
+            padding: 50px;
+            text-align: center;
+            border-top: 1px solid #222;
+            font-size: 0.8rem;
+            color: #555;
+            letter-spacing: 1px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 20px; }
+            .nav-links { display: none; }
+            .section { padding: 60px 20px; }
+            .car-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">VELOCE</a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#collection">Collection</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <p>Defining the Pinnacle of Performance</p>
+        <h1>ELEGANCE IN MOTION</h1>
+        <a href="#collection" class="btn">Explore Collection</a>
+    </section>
+
+    <section class="section" id="collection">
+        <div class="section-title">
+            <p>Curated Selection</p>
+            <h2>The Masterpieces</h2>
+        </div>
+        <div class="car-grid">
+            <!-- Car 1 -->
+            <div class="car-card">
+                <img src="https://images.unsplash.com/photo-1614162695105-3295f70c6633?auto=format&fit=crop&q=80&w=800" alt="Lamborghini" class="car-img">
+                <div class="car-info">
+                    <h3>Aventador SVJ</h3>
+                    <div class="car-details">
+                        <span>V12 Engine</span>
+                        <span>770 HP</span>
+                    </div>
+                    <div class="car-price">$517,000</div>
+                    <a href="#contact" class="btn" style="display:block; text-align:center;">Inquire</a>
+                </div>
+            </div>
+            <!-- Car 2 -->
+            <div class="car-card">
+                <img src="https://images.unsplash.com/photo-1583121274634-6871c533737d?auto=format&fit=crop&q=80&w=800" alt="Ferrari" class="car-img">
+                <div class="car-info">
+                    <h3>Ferrari SF90</h3>
+                    <div class="car-details">
+                        <span>Hybrid V8</span>
+                        <span>986 HP</span>
+                    </div>
+                    <div class="car-price">$525,000</div>
+                    <a href="#contact" class="btn" style="display:block; text-align:center;">Inquire</a>
+                </div>
+            </div>
+            <!-- Car 3 -->
+            <div class="car-card">
+                <img src="https://images.unsplash.com/photo-1544829096-7667B6277efB?auto=format&fit=crop&q=80&w=800" alt="Bugatti" class="car-img">
+                <div class="car-info">
+                    <h3>Bugatti Chiron</h3>
+                    <div class="car-details">
+                        <span>Quad-Turbo W16</span>
+                        <span>1500 HP</span>
+                    </div>
+                    <div class="car-price">$3,000,000</div>
+                    <a href="#contact" class="btn" style="display:block; text-align:center;">Inquire</a>
+                </div>
+            </div>
+            <!-- Car 4 -->
+            <div class="car-card">
+                <img src="https://images.unsplash.com/photo-1611811335589-386617533289?auto=format&fit=crop&q=80&w=800" alt="Rolls Royce" class="car-img">
+                <div class="car-info">
+                    <h3>Rolls-Royce Phantom</h3>
+                    <div class="car-details">
+                        <span>V12 Engine</span>
+                        <span>566 HP</span>
+                    </div>
+                    <div class="car-price">$460,000</div>
+                    <a href="#contact" class="btn" style="display:block; text-align:center;">Inquire</a>
+                </div>
+            </div>
+            <!-- Car 5 -->
+            <div class="car-card">
+                <img src="https://images.unsplash.com/photo-1567818735868-a17H_E2e8d9?auto=format&fit=crop&q=80&w=800" alt="McLaren" class="car-img">
+                <div class="car-info">
+                    <h3>McLaren 765LT</h3>
+                    <div class="car-details">
+                        <span>V8 Twin-Turbo</span>
+                        <span>755 HP</span>
+                    </div>
+                    <div class="car-price">$340,000</div>
+                    <a href="#contact" class="btn" style="display:block; text-align:center;">Inquire</a>
+                </div>
+            </div>
+            <!-- Car 6 -->
+            <div class="car-card">
+                <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=800" alt="Aston Martin" class="car-img">
+                <div class="car-info">
+                    <h3>Aston Martin DBS</h3>
+                    <div class="car-details">
+                        <span>V12 Engine</span>
+                        <span>715 HP</span>
+                    </div>
+                    <div class="car-price">$310,000</div>
+                    <a href="#contact" class="btn" style="display:block; text-align:center;">Inquire</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <div class="section-title">
+                <p>Reservation</p>
+                <h2>Request a Viewing</h2>
+            </div>
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Your request has been sent to our concierge.');">
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email Address" required>
+                <textarea rows="5" placeholder="Preferred Model & Message" required></textarea>
+                <button type="submit" class="btn">Submit Request</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 VELOCE AUTOMOBILES. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+</body>
+</html>
